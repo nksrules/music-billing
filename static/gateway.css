@@ -1,0 +1,367 @@
+/*
+ * Gateway — App-specific styles
+ * ==============================
+ * Requires: anthropic-theme.css loaded first.
+ */
+
+/* --- Auth pages (login, passkey verify, forbidden) --- */
+.auth-wrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 0 1rem;
+}
+
+.auth-card .card {
+  padding: 2.25rem;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.auth-header h1 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.auth-header p {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.auth-card .form-group {
+  margin-bottom: 1rem;
+}
+
+.auth-card .btn-full {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Alert styles */
+.alert {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.84rem;
+  margin-bottom: 1rem;
+}
+
+.alert-error {
+  background: rgba(192, 57, 43, 0.08);
+  color: var(--danger);
+  border: 1px solid rgba(192, 57, 43, 0.15);
+}
+
+.alert-success {
+  background: var(--success-bg);
+  color: var(--success);
+  border: 1px solid rgba(46, 125, 91, 0.15);
+}
+
+.alert-info {
+  background: rgba(217, 119, 87, 0.08);
+  color: var(--primary);
+  border: 1px solid rgba(217, 119, 87, 0.15);
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  margin: 1.25rem 0;
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+}
+
+.divider::before, .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.divider span {
+  padding: 0 0.75rem;
+}
+
+/* --- Landing page --- */
+.app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.app-card,
+.app-card:link,
+.app-card:visited {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-decoration: none;
+  color: var(--text);
+  transition: all var(--transition);
+}
+
+.app-card:hover {
+  border-color: var(--primary-light);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.app-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.app-card p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Stat cards on admin dashboard */
+.stat-card {
+  text-align: center;
+}
+
+.stat-card h3 {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.15rem;
+}
+
+.stat-card p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* --- Navigation --- */
+
+/* Global top bar */
+.global-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  gap: 0.25rem;
+}
+
+.global-nav a,
+.global-nav a:link,
+.global-nav a:visited {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.global-nav a:hover {
+  color: var(--text);
+  background: var(--bg-warm);
+}
+
+.global-nav .nav-user {
+  color: var(--text-tertiary);
+  font-size: 0.78rem;
+  margin-left: 0.25rem;
+}
+
+/* App header bar (brand + sub-nav) */
+.app-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--text);
+  border-radius: var(--radius-sm);
+}
+
+.app-nav-brand,
+.app-nav-brand:link,
+.app-nav-brand:visited {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+
+.app-nav-links {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.app-nav-links a,
+.app-nav-links a:link,
+.app-nav-links a:visited {
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.app-nav-links a:hover {
+  color: #fff;
+  background: rgba(255,255,255,0.12);
+}
+
+/* Legacy single-bar nav (admin console, account, etc.) */
+.admin-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.admin-nav-brand,
+.admin-nav-brand:link,
+.admin-nav-brand:visited {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.admin-nav-links {
+  display: flex;
+  gap: 0.25rem;
+  align-items: center;
+}
+
+.admin-nav-links a,
+.admin-nav-links a:link,
+.admin-nav-links a:visited {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition);
+}
+
+.admin-nav-links a:hover {
+  color: var(--text);
+  background: var(--bg-warm);
+}
+
+.admin-nav-links .nav-user {
+  color: var(--text-tertiary);
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
+
+.admin-nav-links .nav-divider {
+  color: var(--border);
+  font-size: 0.8rem;
+  margin: 0 0.25rem;
+  user-select: none;
+}
+
+/* Section headings */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  color: var(--text-secondary);
+  font-size: 0.84rem;
+  margin-top: 0.25rem;
+}
+
+/* Badge variants for gateway */
+.badge-admin { background: rgba(217, 119, 87, 0.12); color: #b05a3a; }
+.badge-user { background: rgba(46, 125, 91, 0.12); color: var(--success); }
+.badge-active { background: var(--success-bg); color: var(--success); }
+.badge-inactive { background: rgba(192, 57, 43, 0.08); color: var(--danger); }
+
+/* Inline edit rows */
+.edit-row td {
+  padding: 1rem 0.85rem;
+  background: var(--bg-warm);
+}
+
+.edit-row .inline-form {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.edit-row input,
+.edit-row select {
+  width: auto;
+  min-width: 120px;
+}
+
+/* Access matrix */
+.access-check {
+  color: var(--success);
+  font-weight: 600;
+}
+
+/* Account page */
+.profile-info {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.profile-info p {
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.profile-info p:last-child {
+  margin-bottom: 0;
+}
+
+.profile-info strong {
+  color: var(--text-secondary);
+  font-weight: 500;
+  display: inline-block;
+  width: 120px;
+}
+
+/* Utility */
+.mt-1 { margin-top: 0.5rem; }
+.mt-2 { margin-top: 1rem; }
+.mt-3 { margin-top: 1.5rem; }
+.mb-1 { margin-bottom: 0.5rem; }
+.text-muted { color: var(--text-secondary); }
+.text-sm { font-size: 0.84rem; }

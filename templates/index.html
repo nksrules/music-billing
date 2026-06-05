@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% if standalone %}
+    <base href="/">
+    <title>Music Billing</title>
+    <link rel="stylesheet" href="static/anthropic-theme.css">
+    <link rel="stylesheet" href="static/gateway.css">
+    {% else %}
+    <base href="/app/{{ slug }}/">
+    <title>Music Billing — Sastry Apps</title>
+    <link rel="stylesheet" href="/static/anthropic-theme.css">
+    <link rel="stylesheet" href="/static/gateway.css">
+    {% endif %}
+
+    <!-- App-specific styles (always relative; resolved via <base>) -->
+    <link rel="stylesheet" href="static/tokens.css">
+    <link rel="stylesheet" href="static/app.css">
+</head>
+<body>
+    {% if not standalone %}
+    <nav class="global-nav">
+        <a href="/">Home</a>
+        {% if user.role == 'admin' %}
+        <a href="/admin/">Admin</a>
+        {% endif %}
+        <a href="/auth/account">Account</a>
+        <span class="nav-user">{{ user.display_name }}</span>
+        <button onclick="logout()" class="btn btn-sm btn-outline">Sign Out</button>
+    </nav>
+    {% endif %}
+
+    <div id="root"></div>
+
+    {% if not standalone %}
+    <script>
+    function logout() {
+        const csrf = document.cookie.split('; ')
+            .find(r => r.startsWith('csrf_token='))?.split('=')[1] || '';
+        fetch('/auth/logout', {
+            method: 'POST',
+            headers: {'X-CSRF-Token': csrf},
+        }).then(() => { window.location.href = '/auth/login'; });
+    }
+    </script>
+    {% endif %}
+
+    <script type="module" src="static/dist/{{ entry_js }}"></script>
+</body>
+</html>

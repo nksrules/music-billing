@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Clay — Design System</title>
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: var(--t-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 64px 40px 120px; }
+
+  /* Masthead */
+  .mast { border-bottom: 1px solid var(--line-2); padding-bottom: 40px; margin-bottom: 56px; }
+  .mast .eyebrow { margin-bottom: 18px; }
+  .mast h1 {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 72px;
+    line-height: 0.96;
+    letter-spacing: -0.02em;
+    margin: 0 0 18px;
+  }
+  .mast h1 em { font-style: italic; color: var(--clay); }
+  .mast p {
+    max-width: 560px; font-size: 17px; color: var(--ink-2); margin: 0;
+    text-wrap: pretty;
+  }
+
+  section { margin-bottom: 72px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .sec-head h2 {
+    font-family: var(--font-display); font-weight: 500; font-size: 28px;
+    letter-spacing: -0.01em; margin: 0;
+  }
+  .sec-head .rule { flex: 1; height: 1px; background: var(--line); }
+  .sub { color: var(--ink-3); font-size: var(--t-sm); }
+
+  /* Swatch grid */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .swatch { border-radius: var(--r-md); overflow: hidden; border: 1px solid var(--line); background: var(--card); }
+  .swatch .chip { height: 76px; }
+  .swatch .meta { padding: 10px 12px; }
+  .swatch .name { font-weight: 600; font-size: var(--t-sm); }
+  .swatch .hex { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-3); margin-top: 2px; }
+
+  /* Type specimens */
+  .specimen { border-top: 1px solid var(--line); padding: 20px 0; display: grid; grid-template-columns: 160px 1fr; gap: 24px; align-items: baseline; }
+  .specimen:first-child { border-top: none; }
+  .specimen .tag { padding-top: 6px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; }
+  .panel h3 { font-family: var(--font-display); font-weight: 500; font-size: 19px; margin: 0 0 18px; }
+
+  .row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .stack { display: flex; flex-direction: column; gap: 14px; }
+
+  /* lesson chip demo (mirrors app) */
+  .chip-lesson {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 5px 10px 5px 8px; border-radius: var(--r-pill);
+    font-size: var(--t-sm); font-weight: 600; line-height: 1;
+    border: 1px solid transparent; background: var(--card-2);
+  }
+  .chip-lesson .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+  .chip-lesson .len { font-family: var(--font-mono); font-size: var(--t-xs); font-weight: 500; color: var(--ink-3); }
+  .chip-lesson.completed { border-color: var(--line-2); }
+  .chip-lesson.planned { background: transparent; border-style: dashed; border-color: var(--line-2); color: var(--ink-2); }
+  .chip-lesson.skipped { background: var(--skip-tint); color: var(--skip); }
+  .chip-lesson.skipped .name { text-decoration: line-through; }
+  .chip-lesson.makeup { background: var(--makeup-tint); color: #3F5C43; border-color: #BCCDB9; }
+
+  /* day cell demo */
+  .daycell {
+    width: 150px; height: 120px; border: 1px solid var(--line); border-radius: var(--r-md);
+    background: var(--card-2); padding: 8px; display: flex; flex-direction: column; gap: 5px;
+  }
+  .daycell .dnum { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-3); }
+  .daycell .dnum.today { color: var(--clay); font-weight: 600; }
+  .mini-chip { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; padding: 3px 6px; border-radius: var(--r-sm); }
+  .mini-chip .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+
+  .invoice-line { display: flex; justify-content: space-between; align-items: baseline; padding: 11px 0; border-bottom: 1px dashed var(--line); }
+  .invoice-line .lbl { font-size: var(--t-sm); }
+  .invoice-line .lbl small { display: block; color: var(--ink-3); font-size: var(--t-xs); margin-top: 2px; }
+  .invoice-line .amt { font-family: var(--font-mono); font-weight: 500; }
+  .invoice-line.credit .amt { color: var(--makeup); }
+  .invoice-line.total { border-bottom: none; padding-top: 16px; }
+  .invoice-line.total .lbl { font-family: var(--font-display); font-size: 19px; }
+  .invoice-line.total .amt { font-family: var(--font-display); font-size: 24px; font-weight: 500; }
+
+  .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .principle { padding: 20px; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--card); }
+  .principle .n { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--clay); margin-bottom: 10px; }
+  .principle h4 { font-family: var(--font-display); font-weight: 500; font-size: 17px; margin: 0 0 6px; }
+  .principle p { margin: 0; font-size: var(--t-sm); color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="eyebrow mono-label">Design System · v1.0</div>
+    <h1 class="font-display">Clay<em>.</em></h1>
+    <p>A warm, editorial system for calm money tools. Ivory paper, a single clay accent, an unhurried serif for headings and a clean grotesque for everything you tap. Built for the Music Billing app.</p>
+  </header>
+
+  <!-- PRINCIPLES -->
+  <section>
+    <div class="sec-head"><h2>Principles</h2><span class="rule"></span></div>
+    <div class="principles">
+      <div class="principle"><div class="n">01</div><h4>Paper, not chrome</h4><p>Surfaces feel like warm paper stock. No cold grays, no hard white, no glassy gradients.</p></div>
+      <div class="principle"><div class="n">02</div><h4>One voice of color</h4><p>Clay is the only brand accent. Child and status colors stay muted so clay always leads the eye to the next action.</p></div>
+      <div class="principle"><div class="n">03</div><h4>Numbers you can trust</h4><p>Every figure is tabular mono. Money lines up to the cent so a parent can audit a bill at a glance.</p></div>
+    </div>
+  </section>
+
+  <!-- COLOR -->
+  <section>
+    <div class="sec-head"><h2>Color</h2><span class="rule"></span><span class="sub">Warm neutrals · clay accent · muted identity</span></div>
+
+    <div class="mono-label" style="margin-bottom:12px">Paper &amp; ink</div>
+    <div class="swatches" style="margin-bottom:28px">
+      <div class="swatch"><div class="chip" style="background:#F2ECE1"></div><div class="meta"><div class="name">Paper</div><div class="hex">#F2ECE1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FBF8F1"></div><div class="meta"><div class="name">Card</div><div class="hex">#FBF8F1</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#211C16"></div><div class="meta"><div class="name">Ink</div><div class="hex">#211C16</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#8C8273"></div><div class="meta"><div class="name">Ink-3</div><div class="hex">#8C8273</div></div></div>
+    </div>
+
+    <div class="mono-label" style="margin-bottom:12px">Clay accent</div>
+    <div class="swatches" style="margin-bottom:28px">
+      <div class="swatch"><div class="chip" style="background:#C25E3C"></div><div class="meta"><div class="name">Clay</div><div class="hex">#C25E3C</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#A54E30"></div><div class="meta"><div class="name">Clay-700</div><div class="hex">#A54E30</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#F4E2D5"></div><div class="meta"><div class="name">Clay tint</div><div class="hex">#F4E2D5</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#FAEEE5"></div><div class="meta"><div class="name">Clay wash</div><div class="hex">#FAEEE5</div></div></div>
+    </div>
+
+    <div class="mono-label" style="margin-bottom:12px">Identity &amp; status</div>
+    <div class="swatches">
+      <div class="swatch"><div class="chip" style="background:#6B73A6"></div><div class="meta"><div class="name">Leela</div><div class="hex">#6B73A6 · periwinkle</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#7C8A56"></div><div class="meta"><div class="name">Neel</div><div class="hex">#7C8A56 · olive</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#A8634E"></div><div class="meta"><div class="name">Skip</div><div class="hex">#A8634E · credit</div></div></div>
+      <div class="swatch"><div class="chip" style="background:#5E8463"></div><div class="meta"><div class="name">Makeup / Paid</div><div class="hex">#5E8463</div></div></div>
+    </div>
+  </section>
+
+  <!-- TYPE -->
+  <section>
+    <div class="sec-head"><h2>Type</h2><span class="rule"></span><span class="sub">Newsreader · Hanken Grotesk · JetBrains Mono</span></div>
+    <div class="specimen"><div class="tag mono-label">Display / Newsreader</div><div><div class="font-display" style="font-size:46px;font-weight:500;letter-spacing:-0.02em;line-height:1">July invoice <em style="color:var(--clay)">due</em></div></div></div>
+    <div class="specimen"><div class="tag mono-label">H2 / Newsreader</div><div class="font-display" style="font-size:26px;font-weight:500">Friday lessons, paid a month ahead</div></div>
+    <div class="specimen"><div class="tag mono-label">Body / Hanken</div><div style="max-width:520px;color:var(--ink-2)">Leela takes 45 minutes, Neel takes 60. We plan the month, true it up against last month's skips and makeups, and send one clean bill.</div></div>
+    <div class="specimen"><div class="tag mono-label">Mono / JetBrains</div><div class="font-mono tnum" style="font-size:15px">$1,275.00 &nbsp;·&nbsp; 45 MIN &nbsp;·&nbsp; JUL 03 2026</div></div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section>
+    <div class="sec-head"><h2>Components</h2><span class="rule"></span></div>
+    <div class="grid-2">
+
+      <div class="panel">
+        <h3>Buttons</h3>
+        <div class="row" style="margin-bottom:16px">
+          <button class="btn btn-primary">Copy invoice email</button>
+          <button class="btn btn-ghost">Add lesson</button>
+          <button class="btn btn-quiet">Cancel</button>
+        </div>
+        <div class="row">
+          <span class="badge badge-paid">● Paid</span>
+          <span class="badge badge-due">● Due</span>
+          <span class="badge badge-neutral">Draft</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Inputs</h3>
+        <div class="stack">
+          <input class="field" value="$100.00 / hour" />
+          <select class="field"><option>Default day — Friday</option></select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Lesson chips</h3>
+        <div class="stack">
+          <div class="row">
+            <span class="chip-lesson completed"><span class="dot" style="background:var(--leela)"></span><span class="name">Leela</span><span class="len">45m</span></span>
+            <span class="chip-lesson completed"><span class="dot" style="background:var(--neel)"></span><span class="name">Neel</span><span class="len">60m</span></span>
+          </div>
+          <div class="row">
+            <span class="chip-lesson planned"><span class="dot" style="background:var(--neel)"></span><span class="name">Neel</span><span class="len">planned</span></span>
+            <span class="chip-lesson skipped"><span class="dot" style="background:var(--skip)"></span><span class="name">Neel</span><span class="len">skip</span></span>
+            <span class="chip-lesson makeup"><span class="dot" style="background:var(--makeup)"></span><span class="name">Leela</span><span class="len">+makeup</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Calendar day</h3>
+        <div class="daycell">
+          <div class="dnum today">FRI 05</div>
+          <div class="mini-chip" style="background:var(--leela-tint);color:#3E4470"><span class="dot" style="background:var(--leela)"></span>Leela · 45</div>
+          <div class="mini-chip" style="background:var(--neel-tint);color:#4C5733"><span class="dot" style="background:var(--neel)"></span>Neel · 60</div>
+        </div>
+      </div>
+
+      <div class="panel" style="grid-column:1 / -1">
+        <h3>Invoice lines</h3>
+        <div class="invoice-line"><div class="lbl">July plan — 5 Fridays<small>Leela 5×45m · Neel 5×60m</small></div><div class="amt tnum">$875.00</div></div>
+        <div class="invoice-line credit"><div class="lbl">Credit — June 19 skipped<small>Neel · 60m, cancelled</small></div><div class="amt tnum">−$100.00</div></div>
+        <div class="invoice-line"><div class="lbl">Makeup — June 23<small>Neel · 60m, added in arrears</small></div><div class="amt tnum">$100.00</div></div>
+        <div class="invoice-line total"><div class="lbl">Total due</div><div class="amt tnum">$875.00</div></div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,160 @@
+/* ============================================================
+   CLAY — design tokens
+   A warm, editorial system: ivory paper, clay accent,
+   serif display + grotesque UI + mono labels.
+   Shared by the Design System page and the app.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+:root {
+  /* ---- Paper & ink (warm neutrals) ---- */
+  --paper:      #F2ECE1;  /* app background, warm ivory */
+  --paper-2:    #EAE2D3;  /* deeper section / sunken wells */
+  --card:       #FBF8F1;  /* raised surface */
+  --card-2:     #FFFDF8;  /* highest surface (popovers) */
+
+  --ink:        #211C16;  /* primary text, warm near-black */
+  --ink-2:      #5A5145;  /* secondary text */
+  --ink-3:      #8C8273;  /* tertiary / captions */
+  --ink-4:      #B4AB9A;  /* faint / disabled */
+
+  --line:       #E2D9C9;  /* hairline border */
+  --line-2:     #D3C8B4;  /* stronger border */
+
+  /* ---- Clay: the brand accent ---- */
+  --clay:       #C25E3C;  /* primary action / brand */
+  --clay-700:   #A54E30;  /* hover / pressed */
+  --clay-soft:  #E8C8B6;  /* soft fill border */
+  --clay-tint:  #F4E2D5;  /* tint background */
+  --clay-wash:  #FAEEE5;  /* faintest wash */
+
+  /* ---- Child identity colors (muted, harmonized) ---- */
+  --leela:      #6B73A6;  /* periwinkle */
+  --leela-tint: #E5E5F0;
+  --neel:       #7C8A56;  /* olive */
+  --neel-tint:  #E8EBDC;
+
+  /* ---- Functional state ---- */
+  --skip:       #A8634E;  /* muted red-brown */
+  --skip-tint:  #F0E0D9;
+  --makeup:     #5E8463;  /* green */
+  --makeup-tint:#E0EADF;
+  --paid:       #5E8463;
+  --due:        #C25E3C;
+
+  /* ---- Type families ---- */
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans:    'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* ---- Type scale (UI) ---- */
+  --t-display: 44px;
+  --t-h1:      30px;
+  --t-h2:      22px;
+  --t-h3:      17px;
+  --t-body:    15px;
+  --t-sm:      13px;
+  --t-xs:      11px;
+
+  /* ---- Radius ---- */
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  /* ---- Spacing base (4px) ---- */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-8: 32px; --sp-10: 40px; --sp-12: 48px;
+
+  /* ---- Elevation (warm-tinted shadows) ---- */
+  --shadow-sm: 0 1px 2px rgba(60,44,28,0.06);
+  --shadow-md: 0 2px 8px rgba(60,44,28,0.08), 0 1px 2px rgba(60,44,28,0.06);
+  --shadow-lg: 0 12px 32px rgba(60,44,28,0.14), 0 3px 8px rgba(60,44,28,0.08);
+
+  /* ---- Misc ---- */
+  --ring: 0 0 0 3px rgba(194,94,60,0.22);
+}
+
+/* ============================================================
+   Primitive utility classes (used by both DS page + app)
+   ============================================================ */
+
+.font-display { font-family: var(--font-display); }
+.font-sans    { font-family: var(--font-sans); }
+.font-mono    { font-family: var(--font-mono); }
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---- Buttons ---- */
+.btn {
+  font-family: var(--font-sans);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  border-radius: var(--r-pill);
+  padding: 9px 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 1;
+  transition: background .15s ease, border-color .15s ease, color .15s ease, transform .05s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(0.5px); }
+.btn-primary { background: var(--clay); color: #FCF7F2; }
+.btn-primary:hover { background: var(--clay-700); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-2); }
+.btn-ghost:hover { background: var(--card); border-color: var(--ink-4); }
+.btn-quiet { background: transparent; color: var(--ink-2); padding: 8px 12px; }
+.btn-quiet:hover { background: var(--clay-wash); color: var(--ink); }
+
+/* ---- Badge / pill ---- */
+.badge {
+  font-family: var(--font-sans);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 3px 9px;
+  border-radius: var(--r-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.badge-paid { background: var(--makeup-tint); color: #3F5C43; }
+.badge-due  { background: var(--clay-tint);  color: var(--clay-700); }
+.badge-neutral { background: var(--paper-2); color: var(--ink-2); }
+
+/* ---- Card ---- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ---- Inputs ---- */
+.field {
+  font-family: var(--font-sans);
+  font-size: var(--t-body);
+  color: var(--ink);
+  background: var(--card-2);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-md);
+  padding: 9px 12px;
+  outline: none;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.field:focus { border-color: var(--clay); box-shadow: var(--ring); }
+
+*, *::before, *::after { box-sizing: border-box; }
