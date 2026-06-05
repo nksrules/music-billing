@@ -92,6 +92,49 @@ def _payments_list(s) -> list[dict]:
     return [p.to_dict() for p in s.query(Payment).order_by(Payment.month).all()]
 
 
+# Number of months to auto-fill ahead of (and including) the current month
+# whenever /api/state is loaded. Two months of buffer covers "this month" +
+# "the month being billed for" + one extra so the user can plan ahead.
+MONTHS_AHEAD_TO_AUTOFILL = 2
+
+
+def _ensure_months_filled(s) -> int:
+    """For each month in [current month, +1, ..., +MONTHS_AHEAD_TO_AUTOFILL]:
+    if NO plan or skip lessons exist in that month, populate plan rows for
+    every default-day weekday × child.
+
+    Idempotency: skipping a month with any existing plan/skip lessons means
+    we never undo a user's manual deletes or skips. Makeups don't count —
+    they're allowed alongside an unfilled month (rare, but cleanly handled).
+    """
+    settings = s.get(Settings, 1)
+    children = s.query(Child).order_by(Child.sort_order).all()
+    today = _date.today().isoformat()
+    current_month = today[:7]
+    created = 0
+    for delta in range(0, MONTHS_AHEAD_TO_AUTOFILL + 1):
+        m = B.add_months_key(current_month, delta)
+        existing = (
+            s.query(Lesson)
+            .filter(Lesson.date.like(f"{m}-%"))
+            .filter(Lesson.type.in_(("plan", "skip")))
+            .count()
+        )
+        if existing > 0:
+            continue
+        for date_str in B.weekdays_in_month(m, settings.default_day):
+            for c in children:
+                s.add(Lesson(
+                    id=new_lesson_id(), date=date_str, child_id=c.id,
+                    length_min=c.default_len, type="plan",
+                ))
+                created += 1
+    if created:
+        s.commit()
+        log.info("autofill: created %d lesson rows", created)
+    return created
+
+
 # ----------------------------------------------------------------- HTML routes
 
 @app.route("/")
@@ -110,6 +153,7 @@ def health():
 @app.route("/api/state")
 def api_state():
     with SessionLocal() as s:
+        _ensure_months_filled(s)
         return jsonify({
             "settings": _settings_dict(s),
             "children": _children_list(s),
